@@ -1,0 +1,56 @@
+.custom-node {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+  font-size: 0.875rem;
+}
+
+.node-header {
+  padding: 0.75rem 1rem;
+  border-radius: 8px 8px 0 0;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.method-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.node-label {
+  flex: 1;
+}
+
+.node-body {
+  padding: 0.75rem 1rem;
+  background: white;
+  border-radius: 0 0 8px 8px;
+}
+
+.node-info {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.node-info:last-child {
+  margin-bottom: 0;
+}
+
+.node-info strong {
+  color: #333;
+  margin-right: 0.5rem;
+}
+
+.node-info.summary {
+  font-style: italic;
+  color: #888;
+}
+

@@ -1,0 +1,31 @@
+FROM node:18 AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+FROM node:18 AS runner
+
+# Note: transformers.js doesn't require system dependencies - it runs entirely in Node.js
+# If you want to use chromadb-default-embed instead, uncomment the lines below:
+# RUN apt-get update && apt-get install -y \
+#     libgomp1 \
+#     libgl1 \
+#     libglib2.0-0 \
+#     && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY --from=builder /app/dist ./dist
+
+EXPOSE 3000
+
+CMD ["node", "dist/main"]
+
